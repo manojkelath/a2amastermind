@@ -1,4 +1,4 @@
-import { client } from "@/sanity/lib/client";
+import { sanityFetch } from "@/sanity/lib/fetch";
 import { postsQuery, featuredPostQuery } from "@/sanity/lib/queries";
 import FeaturedPost from "@/components/FeaturedPost";
 import PostCard from "@/components/PostCard";
@@ -12,8 +12,11 @@ export default async function HomePage() {
 
   try {
     [posts, featured] = await Promise.all([
-      client.fetch(postsQuery),
-      client.fetch(featuredPostQuery),
+      sanityFetch<PostCardData[]>({ query: postsQuery, tags: ["post"] }),
+      sanityFetch<PostCardData | null>({
+        query: featuredPostQuery,
+        tags: ["post"],
+      }),
     ]);
   } catch {
     // Sanity isn't configured yet — render the empty state below.

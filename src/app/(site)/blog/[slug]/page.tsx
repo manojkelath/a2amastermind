@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { client } from "@/sanity/lib/client";
+import { sanityFetch } from "@/sanity/lib/fetch";
 import { postBySlugQuery, postSlugsQuery } from "@/sanity/lib/queries";
 import { urlFor } from "@/sanity/lib/image";
 import { formatDate } from "@/lib/formatDate";
@@ -22,12 +23,15 @@ export async function generateStaticParams() {
   }
 }
 
+// Deliberately not swallowing errors here: a thrown error renders the error
+// boundary and is retried, whereas returning null would call notFound() and
+// bake a 404 into the cached page for a post that actually exists.
 async function getPost(slug: string): Promise<PostDetailData | null> {
-  try {
-    return await client.fetch(postBySlugQuery, { slug });
-  } catch {
-    return null;
-  }
+  return sanityFetch<PostDetailData | null>({
+    query: postBySlugQuery,
+    params: { slug },
+    tags: ["post"],
+  });
 }
 
 export async function generateMetadata({
