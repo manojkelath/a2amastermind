@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  ::selection {
+    background-color: #1c1b17;
+    color: #f8f4ec;
+  }
+
+  body {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(28, 27, 23, 0.035) 1px,
+      transparent 0
+    );
+    background-size: 22px 22px;
+  }
+}
+
+@layer components {
+  /* Drop cap on the first paragraph of an article body, for that
+     premium-editorial magazine feel. Applied via a class on the
+     wrapping element in PortableTextRenderer. */
+  .prose-dropcap > p:first-of-type::first-letter {
+    font-family: var(--font-fraunces);
+    float: left;
+    font-size: 4.5rem;
+    line-height: 0.8;
+    padding-right: 0.5rem;
+    padding-top: 0.35rem;
+    font-weight: 600;
+    color: #b4502a;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size 0.25s ease;
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+}

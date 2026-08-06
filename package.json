@@ -1,0 +1,42 @@
+{
+  "name": "a2a-mastermind-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A2A Mastermind — a premium editorial blog about agentic AI, built with Next.js and Sanity Studio.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "seed": "node --env-file=.env.local scripts/seed.mjs"
+  },
+  "dependencies": {
+    "@portabletext/react": "3.1.0",
+    "@sanity/icons": "2.11.8",
+    "@sanity/image-url": "1.1.0",
+    "@sanity/vision": "3.58.0",
+    "clsx": "2.1.1",
+    "next": "14.2.35",
+    "next-sanity": "9.4.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "sanity": "3.58.0"
+  },
+  "devDependencies": {
+    "@sanity/client": "6.22.1",
+    "@tailwindcss/typography": "0.5.13",
+    "@types/node": "20.14.0",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "autoprefixer": "10.4.19",
+    "postcss": "8.4.38",
+    "tailwindcss": "3.4.4",
+    "typescript": "5.5.2"
+  },
+  "overrides": {
+    "@sanity/ui": "2.8.9"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}
